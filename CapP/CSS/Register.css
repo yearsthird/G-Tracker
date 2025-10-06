@@ -1,0 +1,257 @@
+@import url('https://fonts.googleapis.com/css2?family=Archivo+Black&display=swap');
+
+.archivo-black-regular {
+  font-family: "Archivo Black", sans-serif;
+  font-weight: 400;
+  font-style: normal;
+}
+
+/* Reset */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: sans-serif;
+}
+
+body {
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+}
+
+/* Container */
+.container {
+  display: flex;
+  width: 100%;
+  height: 100%;
+}
+
+/* Left Side (Form with gradient) */
+
+.left-side {
+  flex: 0.9;
+  background: linear-gradient(180deg, #8c52ff, #1bdaff);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow-y: auto;
+  padding: 20px;
+}
+
+.form-container {
+  width: 75%;
+  max-width: 500px;
+  background: white;
+  padding: 20px;
+  border-radius: 20px;
+  text-align: center;
+}
+
+/* Right Side (Logo on white bg) */
+.right-side {
+  flex: 1;
+  background: white;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.left-side .logo img {
+  width: 103%;
+  height: auto;
+  display: block;
+  margin: 0 auto;
+}
+.logo {
+  width: 50%;
+  height: auto;
+}
+
+/* Headings */
+.form-container h2 {
+  font-size: 34px;
+  font-family: "Archivo Black", sans-serif;
+  color: #38b6ff;
+  width: 70%;
+  margin: 0 auto 15px auto;
+  text-align: left;
+}
+
+.form-container h3 {
+  font-size: 16px;
+  margin: 10px auto 10px auto;
+  width: 70%;
+  font-family: "Archivo Black", sans-serif;
+  color: #8c52ff;
+  text-align: left;
+}
+
+/* Labels */
+label {
+  font-size: 12px;
+  font-weight: bolder;
+  font-family: "Archivo Black", sans-serif;
+  width: 70%;
+  display: block;
+  margin: 0 auto 3px auto;
+  text-align: left;
+}
+
+/* Inputs */
+input,
+select {
+  appearance: none;
+  width: 70%;       
+  padding: 6.5px  ;
+  font-size: 14px;
+  border: none;
+  border-radius: 5px;
+  background: linear-gradient(90deg, #cdffd8, #94b9ff);
+  color: #000;
+  font-family: "Archivo Black", sans-serif;
+  outline: none;
+  opacity: 80%;
+  display: block;
+  margin: 0 auto 12px auto;
+}
+
+/* Buttons */
+button {
+  display: block;
+  margin: 20px auto 0 auto;
+  width: 40%;
+  height: 38px;
+  background: #ffbd59;
+  outline: none;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  font-family: "Archivo Black", sans-serif;
+  color: white;
+  font-weight: 500;
+  font-size: 0.95em;
+  transition: background 0.3s ease;
+}
+
+button:hover {
+  background: #e6a74d;
+}
+
+.buttons {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+}
+
+.prev-btn {
+  background: #64748b !important;
+}
+
+.prev-btn:hover {
+  background: #475569 !important;
+}
+
+/* Login text */
+.login-text {
+  text-align: center;
+  margin-top: 15px;
+  font-size: 13px;
+}
+
+.login-text a {
+  color: #4facfe;
+  text-decoration: none;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .container {
+    flex-direction: column;
+  }
+
+  .left-side,
+  .right-side {
+    width: 100%;
+    height: 50vh;
+  }
+
+  .left-side {
+    padding: 20px 10px;
+  }
+
+  .form-container {
+    width: 95%;
+    max-width: none;
+    padding: 30px 15px;
+  }
+
+  .left-side .logo img {
+    width: 90px;
+  }
+
+/* Additional mobile adjustments */
+  input,
+  select {
+    width: 100%;
+    padding: 12px;
+    font-size: 16px;
+    margin-bottom: 18px;
+  }
+
+  .form-step {
+    max-height: 50vh;
+    overflow-y: auto;
+    padding-right: 10px;
+  }
+
+  button {
+    width: 100%;
+    height: 45px;
+    font-size: 1em;
+  }
+
+  .buttons {
+    flex-direction: column;
+    gap: 10px;
+  }
+}
+
+@media (max-width: 480px) {
+  .left-side,
+  .right-side {
+    height: 45vh;
+  }
+
+  .form-container {
+    padding: 20px 10px;
+  }
+
+  h2 {
+    font-size: 28px;
+  }
+
+  label {
+    font-size: 13px;
+  }
+
+  input,
+  select {
+    padding: 10px;
+    font-size: 15px;
+  }
+
+  button {
+    height: 42px;
+    font-size: 0.95em;
+  }
+}
+
+/* Form step handling */
+.form-step {
+  display: none;
+}
+.form-step.active {
+  display: block;
+}
+
