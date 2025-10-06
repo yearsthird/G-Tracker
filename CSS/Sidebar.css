@@ -1,0 +1,172 @@
+/* ========== GLOBAL STYLES ========== */
+* {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  text-decoration: none;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: sans-serif;
+}
+
+/* ========== SIDEBAR ========== */
+.sidebar {
+  position: fixed;
+  top: 0;
+  left: -230px;
+  width: 230px;
+  height: 100%;
+  background: linear-gradient(180deg, #8c52ff, #1bdaff);
+  padding-top: 5px;
+  transition: all 0.7s ease;
+  z-index: 2000;
+}
+
+/* Sidebar Header */
+.sidebar header {
+  font-size: 25px;
+  color: transparent;
+  text-align: center;
+  line-height: 70px;
+  user-select: none;
+}
+
+/* Sidebar Menu Links */
+.sidebar ul a {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  line-height: 3.5em;
+  font-size: 18px;
+  color: white;
+  padding-left: 40px;
+  transition: all 0.4s ease;
+  font-family: 'Archivo Black', sans-serif;
+}
+
+/* Icon Spacing */
+.sidebar ul img {
+  margin-right: 0.5em;
+}
+
+/* Hover and Active Effects */
+.sidebar ul li:hover a,
+.sidebar ul li:active a {
+  background:linear-gradient(90deg, #ff66c4, #ffde59);
+  color: white;
+  padding-left: 50px;
+}
+
+/* ========== SIDEBAR FOOTER IMAGE ========== */
+.sidebar-footer-img {
+  position: absolute;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 60%;
+  height: auto;
+}
+
+/* ========== TOGGLE CHECKBOX & LABEL ========== */
+#check {
+  display: none;
+}
+
+#open {
+  position: fixed;
+  top: 23px;
+  left: 20px;
+  z-index: 3000;
+  cursor: pointer;
+}
+
+#btn, #cancel {
+  width: 30px;
+  height: 30px;
+  transition: all 0.5s ease;
+}
+
+/* Show only hamburger icon by default */
+#btn {
+  display: inline;
+}
+
+#cancel {
+  display: none;
+}
+
+/* When sidebar is toggled open */
+#check:checked ~ .sidebar {
+  left: 0;
+}
+
+/* Toggle hamburger and close icons */
+#check:checked ~ #open #btn {
+  display: none;
+}
+
+#check:checked ~ #open #cancel {
+  display: inline;
+}
+
+/* Mobile responsive adjustments */
+@media (max-width: 768px) {
+  .sidebar {
+    left: -150px; /* further reduce width for mobile */
+    width: 150px; /* narrower sidebar */
+    transition: left 0.3s ease;
+  }
+
+  .sidebar ul a {
+    font-size: 14px;
+    padding-left: 15px;
+  }
+
+  #open {
+    top: 20px;
+    left: 15px;
+  }
+
+  #btn, #cancel {
+    width: 30px;
+    height: 30px;
+  }
+
+  /* When sidebar is toggled open on mobile */
+  #check:checked ~ .sidebar {
+    left: 0;
+  }
+
+  /* Add overlay when sidebar is open to prevent content interaction */
+  #check:checked ~ .overlay {
+    display: block;
+    opacity: 0.5;
+    transition: opacity 0.3s ease;
+  }
+
+  /* Adjust main content margin when sidebar is open */
+  #check:checked ~ .main-content {
+    margin-left: 150px;
+    transition: margin-left 0.3s ease;
+  }
+
+  /* Close button inside sidebar */
+  .sidebar header {
+    position: relative;
+  }
+}
+
+/* Overlay for mobile sidebar */
+.overlay {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.5);
+  z-index: 1999; /* below sidebar but above content */
+}
+
